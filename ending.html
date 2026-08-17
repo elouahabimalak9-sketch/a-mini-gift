@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love House</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #fbc2eb, #a6c1ee, #caffbf);
+        color: #3a2a32;
+      }
+
+      .house {
+        width: min(92vw, 1000px);
+        background: rgba(255,255,255,0.25);
+        border: 1px solid rgba(255,255,255,0.4);
+        border-radius: 28px;
+        padding: 26px 20px 20px;
+        box-shadow: 0 20px 60px rgba(90, 62, 102, 0.18);
+      }
+
+      h1 {
+        text-align: center;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        margin: 0 0 8px;
+      }
+
+      .subtitle {
+        text-align: center;
+        font-size: 1.1rem;
+        margin-bottom: 22px;
+        color: #5a4150;
+      }
+
+      .rooms {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(150px, 1fr));
+        gap: 18px;
+        margin-bottom: 26px;
+      }
+
+      .room {
+        position: relative;
+        min-height: 170px;
+        border: none;
+        border-radius: 20px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+      }
+
+      .room:hover {
+        transform: translateY(-4px);
+      }
+
+      .room .icon {
+        display: block;
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+      }
+
+      .bedroom { background: linear-gradient(135deg, #f8b4d9, #e573a3); }
+      .gallery { background: linear-gradient(135deg, #9ed8ff, #7aa7ff); }
+      .music { background: linear-gradient(135deg, #a7f3d0, #5cc8a2); }
+      .storage { background: linear-gradient(135deg, #d9b3ff, #a78bfa); }
+      .garden { background: linear-gradient(135deg, #ffd166, #ff9f1c); }
+      .locked {
+        background: linear-gradient(135deg, #6b7280, #374151);
+        opacity: 0.9;
+      }
+
+      .content {
+        display: none;
+        background: rgba(255,255,255,0.38);
+        border-radius: 18px;
+        padding: 18px 20px;
+        margin-top: 10px;
+      }
+
+      .content.active {
+        display: block;
+      }
+
+      .content h2 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-size: 1.6rem;
+      }
+
+      .content ul {
+        margin: 0;
+        padding-left: 20px;
+        line-height: 1.8;
+        font-size: 1rem;
+      }
+
+      .content p {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .status {
+        text-align: center;
+        margin-top: 18px;
+        font-weight: 700;
+        color: #492b35;
+      }
+
+      .home {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: white;
+        color: #b93773;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      @media (max-width: 700px) {
+        .rooms {
+          grid-template-columns: repeat(2, minmax(140px, 1fr));
+        }
+      }
+
+      @media (max-width: 460px) {
+        .rooms {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="house">
+      <h1>🏡 Our Little Love House 🏡</h1>
+      <div class="subtitle">Explore every room and discover the story of us</div>
+
+      <div class="rooms">
+        <button class="room bedroom" data-room="bedroom"><span class="icon">🛏️</span>Bedroom</button>
+        <button class="room gallery" data-room="gallery"><span class="icon">🖼️</span>Gallery</button>
+        <button class="room music" data-room="music"><span class="icon">🎵</span>Music Room</button>
+        <button class="room storage" data-room="storage"><span class="icon">📦</span>Storage</button>
+        <button class="room garden" data-room="garden"><span class="icon">🌷</span>Garden</button>
+        <button class="room locked" data-room="secret"><span class="icon">🔒</span>Secret Room</button>
+      </div>
+
+      <div id="bedroom" class="content">
+        <h2>🛏️ Bedroom</h2>
+        <p>The room glows with soft heat, warm sheets, and the kind of silence that makes every heartbeat louder.</p>
+        <ul>
+          <li>The air feels heavy with anticipation.</li>
+          <li>Your touch turns the whole room into a place of craving and comfort.</li>
+          <li>Every kiss pulls me deeper, every glance makes me want more.</li>
+          <li>When we’re here together, it feels like the world disappears and only us remains.</li>
+          <li>It’s messy, wild, intimate, and so incredibly right.</li>
+        </ul>
+      </div>
+
+      <div id="gallery" class="content">
+        <h2>🖼️ Gallery</h2>
+        <p>Here are the moments I would frame forever:</p>
+        <ul>
+          <li>Your smile on our first good day.</li>
+          <li>All the little inside jokes only we understand.</li>
+          <li>Every time we looked at each other and smiled without saying a word.</li>
+          <li>Us becoming a favorite memory in each other’s life.</li>
+        </ul>
+      </div>
+
+      <div id="music" class="content">
+        <h2>🎵 Music Room</h2>
+        <p>Some songs remind me of you — answer these:</p>
+        <form id="musicForm">
+          <label>1. What's our favorite song?<br>
+            <input type="text" name="favoriteSong" placeholder="Song title" required>
+          </label>
+          <br><br>
+          <label>2. Which song always makes you think of us?<br>
+            <input type="text" name="memSong" placeholder="Song title">
+          </label>
+          <br><br>
+          <label>3. Describe a memory tied to a song:<br>
+            <textarea name="songMemory" rows="3" placeholder="Write your memory..."></textarea>
+          </label>
+          <br><br>
+          <button type="submit">Save responses</button>
+          <button type="button" id="musicClear">Clear</button>
+        </form>
+        <div id="musicResponses" style="margin-top:10px;"></div>
+      </div>
+
+      <div id="storage" class="content">
+        <h2>📦 Storage</h2>
+        <p>Old memories, but still the sweetest ones:</p>
+        <ul>
+          <li>Our first conversation.</li>
+          <li>The first time you made me smile.</li>
+          <li>All the photos we never wanted to delete.</li>
+          <li>The little things we keep replaying in our hearts.</li>
+        </ul>
+      </div>
+
+      <div id="garden" class="content">
+        <h2>🌷 Garden</h2>
+        <p>Things I love about you:</p>
+        <ul>
+          <li>Your kindness.</li>
+          <li>Your laugh that lights up everything.</li>
+          <li>Your heart that is so gentle and true.</li>
+          <li>The way you make life feel softer and sweeter.</li>
+        </ul>
+      </div>
+
+      <div id="secret" class="content">
+        <h2>🔐 Secret Room</h2>
+        <p>This room is still locked until the house is complete.</p>
+        <p>Once you explore every room, the final surprise will open.</p>
+      </div>
+
+      <div class="status" id="status">Explorer status: 0/5 rooms discovered</div>
+      <div style="text-align:center;">
+        <a class="home" href="index.html">Back to Home</a>
+      </div>
+    </div>
+
+    <script>
+      const rooms = document.querySelectorAll('.room');
+      const contents = document.querySelectorAll('.content');
+      const status = document.getElementById('status');
+      const secretRoom = document.querySelector('[data-room="secret"]');
+      const secretContent = document.getElementById('secret');
+
+      let explored = 0;
+      const totalRooms = 5;
+
+      rooms.forEach((room) => {
+        room.addEventListener('click', () => {
+          const roomName = room.dataset.room;
+          const target = document.getElementById(roomName);
+
+          if (!target) return;
+
+          contents.forEach((content) => content.classList.remove('active'));
+          target.classList.add('active');
+
+          if (roomName !== 'secret' && !room.dataset.opened) {
+            room.dataset.opened = 'true';
+            explored += 1;
+            status.textContent = `Explorer status: ${explored}/${totalRooms} rooms discovered`;
+          }
+
+          if (explored >= totalRooms) {
+            secretRoom.textContent = '🔓 Secret Room';
+            secretRoom.classList.remove('locked');
+            secretRoom.style.background = 'linear-gradient(135deg, #ff7eb3, #ffb347)';
+            secretContent.innerHTML = `
+              <h2>💌 Secret Room</h2>
+              <p>My dear love,</p>
+              <p>You are my favorite person, my safest place, and the sweetest part of my life.</p>
+              <p>I hope we keep growing together, laughing together, and choosing each other every single day.</p>
+              <p>Happy birthday, my love. I will always choose you.</p>
+            `;
+          }
+        });
+      });
+
+      // Music form handling: save to localStorage and display
+      const musicForm = document.getElementById('musicForm');
+      const musicResponses = document.getElementById('musicResponses');
+      const musicClear = document.getElementById('musicClear');
+
+      function renderMusicResponses() {
+        const data = JSON.parse(localStorage.getItem('musicResponses') || 'null');
+        if (!data) {
+          musicResponses.innerHTML = '<em>No responses saved yet.</em>';
+          return;
+        }
+        musicResponses.innerHTML = `
+          <strong>Saved responses:</strong>
+          <ul>
+            <li><strong>Favorite song:</strong> ${escapeHtml(data.favoriteSong || '')}</li>
+            <li><strong>Song that reminds you of us:</strong> ${escapeHtml(data.memSong || '')}</li>
+            <li><strong>Memory:</strong> ${escapeHtml(data.songMemory || '')}</li>
+          </ul>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      musicForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = new FormData(musicForm);
+        const obj = {
+          favoriteSong: form.get('favoriteSong'),
+          memSong: form.get('memSong'),
+          songMemory: form.get('songMemory')
+        };
+        localStorage.setItem('musicResponses', JSON.stringify(obj));
+        renderMusicResponses();
+        alert('Responses saved.');
+      });
+
+      musicClear.addEventListener('click', () => {
+        localStorage.removeItem('musicResponses');
+        musicForm.reset();
+        renderMusicResponses();
+      });
+
+      // render on load
+      renderMusicResponses();
+    </script>
+  </body>
+</html>

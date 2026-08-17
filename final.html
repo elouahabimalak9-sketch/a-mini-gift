@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relationship Quiz</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ffb3c1, #ffd6a5);
+        color: #3d2a2a;
+      }
+
+      .card {
+        width: min(92vw, 820px);
+        padding: 36px 28px 26px;
+        background: rgba(255, 255, 255, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 28px;
+        box-shadow: 0 20px 60px rgba(146, 83, 111, 0.22);
+      }
+
+      h1 {
+        text-align: center;
+        font-size: clamp(2.1rem, 5vw, 4rem);
+        margin: 0 0 12px;
+      }
+
+      .subtitle {
+        text-align: center;
+        font-size: 1.1rem;
+        margin-bottom: 24px;
+        color: #5a2f3a;
+      }
+
+      form {
+        display: grid;
+        gap: 18px;
+      }
+
+      .question {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+        padding: 16px 18px;
+      }
+
+      label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #3d2a2a;
+      }
+
+      input, textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid rgba(121, 72, 84, 0.2);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        background: rgba(255,255,255,0.7);
+      }
+
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+
+      button,
+      .home,
+      .next-page {
+        border: none;
+        padding: 12px 24px;
+        border-radius: 999px;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      button {
+        background: #7a3f58;
+        color: white;
+      }
+
+      .home {
+        background: white;
+        color: #7a3f58;
+      }
+
+      .next-page {
+        background: #ff5d8f;
+        color: white;
+        display: inline-block;
+        margin-top: 16px;
+      }
+
+      .result {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #4d2432;
+      }
+
+      .saved-box {
+        margin-top: 24px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 18px;
+        padding: 16px 18px;
+      }
+
+      .saved-box h3 {
+        margin: 0 0 12px;
+        text-align: center;
+      }
+
+      .saved-box ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 8px;
+      }
+
+      .saved-box li {
+        background: rgba(255,255,255,0.35);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>💞 Our Love Quiz 💖</h1>
+      <div class="subtitle">A cute little quiz about us and our favorite memories together</div>
+
+      <form id="quizForm">
+        <div class="question">
+          <label for="q1">Where did we first talk?</label>
+          <input id="q1" name="q1" type="text" placeholder="Your answer..." />
+        </div>
+
+        <div class="question">
+          <label for="q2">Who fell first?</label>
+          <input id="q2" name="q2" type="text" placeholder="Your answer..." />
+        </div>
+
+        <div class="question">
+          <label for="q3">What is my favorite thing about you?</label>
+          <input id="q3" name="q3" type="text" placeholder="Your answer..." />
+        </div>
+
+        <div class="question">
+          <label for="q4">What nickname do I call you the most?</label>
+          <input id="q4" name="q4" type="text" placeholder="Your answer..." />
+        </div>
+
+        <div class="question">
+          <label for="q5">What was our funniest moment?</label>
+          <textarea id="q5" name="q5" placeholder="Tell me your memory..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q6">What was the first thing I noticed about you?</label>
+          <textarea id="q6" name="q6" placeholder="Your answer..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Submit Answers</button>
+          <a class="home" href="index.html">Go to Home</a>
+        </div>
+      </form>
+
+      <div class="result" id="result"></div>
+
+      <div class="saved-box">
+        <h3>Saved answers</h3>
+        <ul id="savedAnswersList"></ul>
+      </div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <a class="next-page" href="ending.html">Next Page</a>
+      </div>
+    </div>
+
+    <script>
+      const QUIZ_KEY = 'relationshipQuizAnswers';
+      const form = document.getElementById('quizForm');
+      const result = document.getElementById('result');
+      const savedAnswersList = document.getElementById('savedAnswersList');
+
+      function loadSavedAnswers() {
+        const saved = localStorage.getItem(QUIZ_KEY);
+        if (!saved) return;
+
+        try {
+          const answers = JSON.parse(saved);
+          Object.entries(answers).forEach(([key, value]) => {
+            const field = document.getElementById(key);
+            if (field) field.value = value;
+          });
+        } catch (error) {
+          console.error('Could not load saved answers', error);
+        }
+      }
+
+      function saveAnswers() {
+        const answers = {};
+        Array.from(form.elements).forEach((field) => {
+          if (field.name && field.type !== 'submit') {
+            answers[field.name] = field.value;
+          }
+        });
+
+        localStorage.setItem(QUIZ_KEY, JSON.stringify(answers));
+      }
+
+      function renderSavedAnswers() {
+        const saved = localStorage.getItem(QUIZ_KEY);
+        if (!saved) {
+          savedAnswersList.innerHTML = '<li>No answers saved yet.</li>';
+          return;
+        }
+
+        try {
+          const answers = JSON.parse(saved);
+          const entries = Object.entries(answers).filter(([, value]) => value && value.trim() !== '');
+
+          if (!entries.length) {
+            savedAnswersList.innerHTML = '<li>No answers saved yet.</li>';
+            return;
+          }
+
+          savedAnswersList.innerHTML = entries
+            .map(([key, value]) => `<li><strong>${key.toUpperCase()}:</strong> ${value}</li>`)
+            .join('');
+        } catch (error) {
+          console.error('Could not render saved answers', error);
+          savedAnswersList.innerHTML = '<li>No answers saved yet.</li>';
+        }
+      }
+
+      form.addEventListener('input', () => {
+        saveAnswers();
+        renderSavedAnswers();
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const q1 = document.getElementById('q1').value.trim();
+        const q2 = document.getElementById('q2').value.trim();
+
+        saveAnswers();
+        renderSavedAnswers();
+
+        if (!q1 || !q2) {
+          result.textContent = 'Please answer at least the first two questions before submitting 💕';
+          return;
+        }
+
+        result.textContent = 'Aww, your answers are adorable. You two are made for each other 💖';
+      });
+
+      loadSavedAnswers();
+      renderSavedAnswers();
+    </script>
+  </body>
+</html>

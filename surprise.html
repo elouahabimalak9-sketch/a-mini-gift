@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Mini Game</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #1d3557, #457b9d, #ff9f1c);
+        color: white;
+        text-align: center;
+      }
+
+      .card {
+        width: min(90vw, 760px);
+        padding: 36px 24px 28px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        margin: 0 0 12px;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 28px;
+        color: #fdf2d7;
+      }
+
+      .game-area {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(120px, 1fr));
+        gap: 18px;
+        margin: 20px 0 14px;
+      }
+
+      .gift {
+        position: relative;
+        min-height: 130px;
+        border: none;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #ff6b6b, #ff8fab);
+        color: white;
+        font-size: 2.2rem;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(255, 107, 107, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .gift:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 16px 35px rgba(255, 107, 107, 0.45);
+      }
+
+      .gift span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .message {
+        min-height: 64px;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin: 18px auto 10px;
+        max-width: 560px;
+        color: #fffaf0;
+      }
+
+      .score {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #fff7d6;
+      }
+
+      .reset {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 999px;
+        background: white;
+        color: #1d3557;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .back,
+      .next {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .back {
+        background: #ffe66d;
+        color: #1d3557;
+      }
+
+      .next {
+        margin-left: 10px;
+        background: #ff6b6b;
+        color: white;
+      }
+
+      @media (max-width: 560px) {
+        .game-area {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>🎂 Birthday Mini Game 🎉</h1>
+      <div class="subtitle">Pick a gift to reveal a sweet birthday wish!</div>
+
+      <div class="game-area">
+        <button class="gift" data-message="You are the reason smiles are brighter and days feel sweeter!" aria-label="Gift 1"><span>🎁</span></button>
+        <button class="gift" data-message="May your year be full of laughter, love, and beautiful surprises!" aria-label="Gift 2"><span>🎁</span></button>
+        <button class="gift" data-message="Happiest birthday! May all your dreams shine brighter this year!" aria-label="Gift 3"><span>🎁</span></button>
+      </div>
+
+      <div class="score">Score: <span id="score">0</span> / 3</div>
+      <div id="message" class="message">Choose a gift and start the birthday fun!</div>
+      <button class="reset" type="button" id="resetBtn">Play Again</button>
+      <br />
+      <a class="back" href="index.html">Back to Birthday Page</a>
+      <a class="next" href="final.html">Next Page</a>
+    </div>
+
+    <script>
+      const gifts = document.querySelectorAll('.gift');
+      const messageBox = document.getElementById('message');
+      const scoreBox = document.getElementById('score');
+      const resetBtn = document.getElementById('resetBtn');
+
+      let score = 0;
+      let opened = 0;
+
+      gifts.forEach((gift) => {
+        gift.addEventListener('click', () => {
+          if (gift.disabled) return;
+
+          const text = gift.dataset.message;
+          messageBox.textContent = text;
+          gift.disabled = true;
+          gift.style.opacity = '0.6';
+          gift.innerHTML = '<span>✨</span>';
+
+          score += 1;
+          opened += 1;
+          scoreBox.textContent = score;
+
+          if (opened === gifts.length) {
+            messageBox.textContent = '🎉 You opened all the gifts! Happy Birthday!';
+          }
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        score = 0;
+        opened = 0;
+        scoreBox.textContent = '0';
+        messageBox.textContent = 'Choose a gift and start the birthday fun!';
+
+        gifts.forEach((gift) => {
+          gift.disabled = false;
+          gift.style.opacity = '1';
+          gift.innerHTML = '<span>🎁</span>';
+        });
+      });
+    </script>
+  </body>
+</html>
